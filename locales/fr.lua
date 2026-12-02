@@ -31,12 +31,12 @@ local Translations = {
         job_completed = "Vous avez fini votre parcours, Veuilllez collecter votre paie"
     },
     info = {
-        deliver_e = "~g~E~w~ - Livrer la boite",
+        deliver_e = "E - Livrer la boite",
         deliver = "Livrer la boite",
     }
 }
 
-if GetConvar('qb_locale', 'en') == 'fr' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'fr' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

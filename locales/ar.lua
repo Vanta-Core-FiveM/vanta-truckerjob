@@ -29,12 +29,12 @@ local Translations = {
         goto_next_point = "تم توصيل السلع اتجه للنقطة الموالية",
     },
     info = {
-        deliver_e = "~g~E~w~ - توصيل السلع",
+        deliver_e = "E - توصيل السلع",
         deliver = "توصيل السلع",
     }
 }
 
-if GetConvar('qb_locale', 'en') == 'ar' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'ar' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

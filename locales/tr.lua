@@ -25,12 +25,12 @@ local Translations = {
         goto_next_point = "Tüm ürünleri teslim ettiniz, sonraki noktaya ilerleyin",
     },
     info = {
-        deliver_e = "~g~E~w~ - Ürünleri Teslim Et",
+        deliver_e = "E - Ürünleri Teslim Et",
         deliver = "Ürünleri Teslim Et",
     }
 }
 
-if GetConvar('qb_locale', 'en') == 'tr' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'tr' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

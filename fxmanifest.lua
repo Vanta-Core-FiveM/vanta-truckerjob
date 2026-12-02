@@ -1,23 +1,37 @@
 fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
-author 'Kakarot'
-description 'Allows players to deliver packages to stores for money while also re-stocking the store'
-version '1.2.0'
+name 'vanta-truckerjob'
+author 'Vanta Core (based on qb-truckerjob by Kakarot)'
+description 'Trucker job for Vanta Core: deliveries, the truck and the distance-based pay are all decided by the server'
+version '2.0.0'
+repository 'https://github.com/Vanta-Core-FiveM/vanta-truckerjob'
+
+-- Resources that depend on qb-truckerjob keep working.
+provide 'qb-truckerjob'
 
 shared_scripts {
-	'@qb-core/shared/locale.lua',
-	'config.lua',
-	'locales/en.lua',
+    '@vanta-core/shared/locale.lua',
+    'locales/en.lua',
+    'locales/*.lua',
+    'config.lua',
 }
 
+-- No PolyZone, qb-menu or progressbar needed: lib/ has the progress bar and the menu.
 client_scripts {
-	'@PolyZone/client.lua',
-	'@PolyZone/BoxZone.lua',
-	'@PolyZone/ComboZone.lua',
-	'client/main.lua',
+    'lib/client.lua',
+    'client/main.lua',
 }
 
-server_scripts {
-	'server/main.lua',
+server_script 'server/main.lua'
+
+ui_page 'html/index.html'
+
+files {
+    'html/index.html',
+    'html/vanta.css',
+    'html/job.css',
+    'html/app.js',
 }
+
+dependency 'vanta-core'
